@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Ring finger">
+  <!-- right hand, palm towards you: the ring finger at full strength, the rest dimmed -->
+  <g opacity=".38">
+    <rect x="7.1" y="10.6" width="11.8" height="10.4" rx="4" fill="currentColor" stroke="none"/>  <!-- palm -->
+    <path d="M8 16.2 4.2 11.4"/>  <!-- thumb -->
+    <path d="M8.3 12V5.4"/>  <!-- index finger -->
+    <path d="M11.5 12V3.4"/>  <!-- middle finger -->
+    <path d="M17.7 12.5V7.4"/>  <!-- little finger -->
+  </g>
+  <path d="M14.7 12V4.6"/>  <!-- ring finger -->
+</svg>

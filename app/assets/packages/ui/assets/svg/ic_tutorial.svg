@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-label="Tutorial">
+  <!-- a song learned step by step: stairs up -->
+  <path d="M2.8 20.6H8.2V15.6H13.6V10.6H19"/>
+  <!-- the note waiting on the top step -->
+  <g fill="currentColor" stroke="none">
+    <ellipse cx="17.6" cy="7.6" rx="2.2" ry="1.6" transform="rotate(-22 17.6 7.6)"/>
+  </g>
+  <path d="M19.6 7V2.4L22 3.6"/>
+</svg>

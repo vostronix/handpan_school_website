@@ -1,332 +1,576 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>handpan.school —</title> Learn, Play, Tune</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>handpan.school — Graceful Rhythms for Every Heartbeat</title>
+    <meta
+      name="description"
+      content="Berlin's handpan school — graceful rhythms for every heartbeat. Courses for every level in a warm, inclusive space, plus a play-along app."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#150B2C" />
+    <script>
+      if ("IntersectionObserver" in window) document.documentElement.classList.add("js");
+      /* Apply the saved (or system-preferred) theme before first paint so the
+         page never flashes the wrong palette. script.js keeps it in sync. */
+      (function () {
+        var theme = "dark";
+        try {
+          theme =
+            localStorage.getItem("handpan-theme") ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        } catch (err) {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="handpan.school — Graceful Rhythms for Every Heartbeat" />
+    <meta
+      property="og:description"
+      content="Berlin's handpan school: courses for every level in a warm, inclusive space. Book a class or try the play-along app."
+    />
+    <meta property="og:url" content="https://handpan.school/" />
+    <link rel="icon" type="image/png" href="app/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Instrument+Sans:wght@400..700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body></body>
-    <!-- ===== NAVBAR ===== -->
-    <nav class="navbar">
-      <div class="container nav-inner">
-        <a href="#" class="nav-logo">
-          <img
-            src="assets/logo-white.svg"
-            alt="handpan.school Logo"
-            width="140"
-            height="60"
-            loading="eager"
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Ambient background: breathing aurora, ink blobs, slow sound waves,
+         heartbeat glow, film grain -->
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-aurora"></div>
+      <div class="ambient-aurora-b"></div>
+      <div class="ambient-blob-a"></div>
+      <div class="ambient-blob-b"></div>
+      <div class="ambient-blob-c"></div>
+      <div class="ambient-waves">
+        <svg viewBox="0 0 2880 320" preserveAspectRatio="none" focusable="false">
+          <path
+            class="wave wave-a"
+            d="M0 160 Q180 108 360 160 T720 160 T1080 160 T1440 160 T1800 160 T2160 160 T2520 160 T2880 160"
           />
+          <path
+            class="wave wave-b"
+            d="M0 160 Q180 212 360 160 T720 160 T1080 160 T1440 160 T1800 160 T2160 160 T2520 160 T2880 160"
+          />
+        </svg>
+      </div>
+      <div class="ambient-heartbeat"></div>
+      <div class="ambient-grain"></div>
+    </div>
+    <div class="ember-layer" aria-hidden="true"></div>
+
+    <!-- Night sky: a static star scatter plus drifting fireflies and dust,
+         filled by script.js -->
+    <div class="night-layer" aria-hidden="true"></div>
+
+    <!-- Floating note particles, spawned by script.js on every strike -->
+    <div class="note-layer" aria-hidden="true"></div>
+
+    <!-- ===== NAV ===== -->
+    <nav class="nav" id="nav">
+      <div class="container nav-inner">
+        <a href="#top" class="nav-logo" aria-label="handpan.school — home">
+          <img class="logo-light" src="assets/logo-white.svg" alt="handpan.school" width="113" height="38" />
+          <img class="logo-dark" src="assets/logo-black.svg" alt="" width="113" height="38" aria-hidden="true" />
         </a>
         <button
-          class="nav-toggle"
-          id="navToggle"
-          aria-label="Toggle menu"
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
         >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+            />
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
         <ul class="nav-links" id="navLinks">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#notation">Notation</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#app" class="btn btn-sm">App starten</a></li>
+          <li><a href="#teacher">Mari</a></li>
+          <li><a href="#app">App</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://handpan.school/calandar-2/">Book a class</a></li>
         </ul>
       </div>
     </nav>
 
     <!-- ===== HERO ===== -->
-    <header class="hero" id="hero">
-      <div class="container hero-inner">
-        <div class="hero-content">
-
-          <h1 class="hero-title">
-            Learn.<br />
-            Play. <span class="highlight">Tune.</span>
-          </h1>
-          <p class="hero-subtitle">
-            Die All-in-One-App für Handpan-Spieler: animierte Tabs, Tablatur-Editor, virtueller Player, Rhythmus-Metronom und Strobe-Tuner — alles in einer App.
+    <header class="hero" id="top">
+      <!-- Berlin skyline: the aurora drifts over the city at the foot of the
+           hero. Pure decoration, so it is hidden from assistive tech. -->
+      <div class="hero-skyline" aria-hidden="true">
+        <svg viewBox="0 0 1920 420" preserveAspectRatio="xMidYMax slice" focusable="false">
+          <g class="sky-city">
+            <rect x="0" y="350" width="90" height="70" />
+            <rect x="75" y="320" width="70" height="100" />
+            <rect x="135" y="360" width="100" height="60" />
+            <rect x="225" y="305" width="75" height="115" />
+            <rect x="290" y="340" width="110" height="80" />
+            <rect x="390" y="325" width="60" height="95" />
+            <rect x="440" y="355" width="95" height="65" />
+            <rect x="525" y="330" width="80" height="90" />
+            <rect x="595" y="365" width="110" height="55" />
+            <rect x="695" y="310" width="70" height="110" />
+            <rect x="755" y="345" width="105" height="75" />
+            <rect x="850" y="325" width="75" height="95" />
+            <rect x="915" y="355" width="85" height="65" />
+            <!-- Funkturm -->
+            <path d="M475 420 L488 295 L492 295 L505 420 Z" />
+            <rect x="489.2" y="262" width="1.6" height="26" />
+            <circle cx="490" cy="288" r="5" />
+            <!-- Fernsehturm -->
+            <rect x="995" y="382" width="250" height="38" />
+            <rect x="1176" y="308" width="9" height="112" />
+            <circle cx="1180.5" cy="292" r="19" />
+            <circle cx="1180.5" cy="262" r="6.5" />
+            <rect x="1179.3" y="246" width="2.4" height="22" />
+            <rect x="1240" y="350" width="90" height="70" />
+            <rect x="1320" y="320" width="75" height="100" />
+            <rect x="1385" y="360" width="105" height="60" />
+            <rect x="1480" y="335" width="70" height="85" />
+            <rect x="1540" y="355" width="115" height="65" />
+            <rect x="1645" y="315" width="75" height="105" />
+            <rect x="1710" y="350" width="100" height="70" />
+            <rect x="1800" y="330" width="120" height="90" />
+          </g>
+          <g class="sky-windows">
+            <rect class="sky-win" x="88" y="342" width="4" height="5" />
+            <rect class="sky-win sky-win--tw" x="110" y="342" width="4" height="5" style="--tw-delay: -0.8s" />
+            <rect class="sky-win" x="88" y="366" width="4" height="5" />
+            <rect class="sky-win sky-win--tw" x="110" y="390" width="4" height="5" style="--tw-delay: -3.4s" />
+            <rect class="sky-win" x="238" y="325" width="4" height="5" />
+            <rect class="sky-win sky-win--tw" x="260" y="325" width="4" height="5" style="--tw-delay: -2.1s" />
+            <rect class="sky-win" x="238" y="350" width="4" height="5" />
+            <rect class="sky-win" x="260" y="374" width="4" height="5" />
+            <rect class="sky-win sky-win--tw" x="238" y="398" width="4" height="5" style="--tw-delay: -4.6s" />
+            <rect class="sky-win" x="708" y="330" width="4" height="5" />
+            <rect class="sky-win sky-win--tw" x="730" y="348" width="4" height="5" style="--tw-delay: -1.5s" />
+            <rect class="sky-win" x="708" y="372" width="4" height="5" />
+            <rect class="sky-win" x="730" y="396" width="4" height="5" />
+            <rect class="sky-win" x="863" y="345" width="4" height="5" />
+            <rect class="sky-win sky-win--tw" x="886" y="362" width="4" height="5" style="--tw-delay: -2.7s" />
+            <rect class="sky-win" x="863" y="388" width="4" height="5" />
+            <rect class="sky-win" x="1090" y="392" width="4" height="5" />
+            <rect class="sky-win" x="1333" y="340" width="4" height="5" />
+            <rect class="sky-win sky-win--tw" x="1356" y="340" width="4" height="5" style="--tw-delay: -5.2s" />
+            <rect class="sky-win" x="1333" y="364" width="4" height="5" />
+            <rect class="sky-win" x="1356" y="388" width="4" height="5" />
+            <rect class="sky-win sky-win--tw" x="1658" y="335" width="4" height="5" style="--tw-delay: -1.1s" />
+            <rect class="sky-win" x="1681" y="352" width="4" height="5" />
+            <rect class="sky-win" x="1658" y="378" width="4" height="5" />
+          </g>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="hero-logo-wrap">
+          <img
+            class="hero-logo logo-light"
+            src="assets/logo-white.svg"
+            alt=""
+            aria-hidden="true"
+            width="860"
+            height="289"
+          />
+          <img
+            class="hero-logo logo-dark"
+            src="assets/logo-black.svg"
+            alt=""
+            aria-hidden="true"
+            width="860"
+            height="289"
+          />
+        </div>
+        <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Graceful rhythms for every heartbeat.</h1>
+          <p class="hero-sub">
+            Berlin's handpan school, where steel meets harmony and every strike tells a story. A
+            warm, inclusive space for anyone eager to explore the mesmerizing world of the handpan.
           </p>
           <div class="hero-actions">
-            <a href="#features" class="btn btn-primary">Features entdecken ↓</a>
+            <a class="btn btn-primary" href="https://handpan.school/calandar-2/">Book a class</a>
+            <a class="btn btn-ghost" href="#courses">See the courses</a>
           </div>
-          <div class="hero-stats">
-
-
-          </div>
+          <p class="hero-hint">Tap a tone field — or press 1–8 — to hear it sing.</p>
         </div>
+
         <div class="hero-visual">
-          <!-- Animated wave circles representing handpan -->
-          <div class="handpan-graphic">
-            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Outer circle -->
-              <circle cx="200" cy="200" r="190" stroke="#ADB1F3" stroke-width="2" opacity="0.3" />
-              <circle cx="200" cy="200" r="170" stroke="#ADB1F3" stroke-width="1.5" opacity="0.2" />
-              
-              <!-- Ding (center) -->
-              <circle cx="200" cy="200" r="50" fill="#432787" stroke="#FFB400" stroke-width="3" />
-              <text x="200" y="210" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="bold">D</text>
-              
-              <!-- Tone fields around -->
-              <circle cx="200" cy="100" r="35" fill="#4B3060" stroke="#ADB1F3" stroke-width="1.5" class="tone-field anim-pulse-1" />
-              <circle cx="287" cy="135" r="35" fill="#4B3060" stroke="#ADB1F3" stroke-width="1.5" class="tone-field anim-pulse-2" />
-              <circle cx="315" cy="210" r="35" fill="#4B3060" stroke="#ADB1F3" stroke-width="1.5" class="tone-field anim-pulse-3" />
-              <circle cx="287" cy="285" r="35" fill="#4B3060" stroke="#ADB1F3" stroke-width="1.5" class="tone-field anim-pulse-4" />
-              <circle cx="200" cy="315" r="35" fill="#4B3060" stroke="#ADB1F3" stroke-width="1.5" class="tone-field anim-pulse-5" />
-              <circle cx="113" cy="285" r="35" fill="#4B3060" stroke="#ADB1F3" stroke-width="1.5" class="tone-field anim-pulse-6" />
-              <circle cx="85" cy="210" r="35" fill="#4B3060" stroke="#ADB1F3" stroke-width="1.5" class="tone-field anim-pulse-7" />
-              <circle cx="113" cy="135" r="35" fill="#4B3060" stroke="#ADB1F3" stroke-width="1.5" class="tone-field anim-pulse-8" />
-              
-              <!-- Small connecting dots -->
-              <circle cx="240" cy="70" r="8" fill="#FFB400" opacity="0.6" class="anim-dot" />
-              <circle cx="330" cy="170" r="8" fill="#974CFF" opacity="0.6" class="anim-dot" />
-              <circle cx="350" cy="250" r="8" fill="#3DBFE2" opacity="0.6" class="anim-dot" />
-              <circle cx="310" cy="340" r="8" fill="#3FCC86" opacity="0.6" class="anim-dot" />
-              <circle cx="220" cy="370" r="8" fill="#FFB400" opacity="0.6" class="anim-dot" />
-              <circle cx="130" cy="340" r="8" fill="#974CFF" opacity="0.6" class="anim-dot" />
-              <circle cx="90" cy="250" r="8" fill="#3DBFE2" opacity="0.6" class="anim-dot" />
-              <circle cx="110" cy="170" r="8" fill="#3FCC86" opacity="0.6" class="anim-dot" />
-            </svg>
-          </div>
+          <svg
+            id="handpan"
+            viewBox="0 0 460 460"
+            role="group"
+            aria-label="Playable handpan in D Kurd: tap a tone field or press keys 1 to 8"
+          >
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFB400" stop-opacity="0.20" />
+                <stop offset="55%" stop-color="#974CFF" stop-opacity="0.10" />
+                <stop offset="100%" stop-color="#974CFF" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="surface" cx="38%" cy="30%" r="80%">
+                <stop offset="0%" stop-color="#3B2A70" />
+                <stop offset="55%" stop-color="#241549" />
+                <stop offset="100%" stop-color="#170D33" />
+              </radialGradient>
+              <radialGradient id="steel" cx="35%" cy="30%" r="85%">
+                <stop offset="0%" stop-color="#948BC8" />
+                <stop offset="45%" stop-color="#5C4E96" />
+                <stop offset="100%" stop-color="#37276B" />
+              </radialGradient>
+              <radialGradient id="dingGrad" cx="38%" cy="32%" r="80%">
+                <stop offset="0%" stop-color="#FFD98A" />
+                <stop offset="55%" stop-color="#FFB400" />
+                <stop offset="100%" stop-color="#DE8D00" />
+              </radialGradient>
+            </defs>
+
+            <circle cx="230" cy="230" r="228" fill="url(#glow)" aria-hidden="true" />
+            <circle cx="230" cy="230" r="212" fill="url(#surface)" stroke="rgba(173,177,243,0.35)" stroke-width="2" />
+            <circle cx="230" cy="230" r="199" fill="none" stroke="rgba(173,177,243,0.14)" stroke-width="1" />
+            <circle cx="230" cy="230" r="170" fill="none" stroke="rgba(173,177,243,0.10)" stroke-width="1" stroke-dasharray="2 7" aria-hidden="true" />
+            <circle cx="230" cy="230" r="88" fill="none" stroke="rgba(173,177,243,0.10)" stroke-width="1" stroke-dasharray="2 7" aria-hidden="true" />
+
+            <!-- Tone fields, D Kurd scale, clockwise from the top -->
+            <g class="field" transform="translate(230 102)" data-note="A3" data-freq="220" role="button" tabindex="0" aria-label="Play A3">
+              <g class="field-body">
+                <circle class="field-face" r="40" fill="url(#steel)" stroke="rgba(173,177,243,0.4)" stroke-width="1.5" />
+                <circle r="6" cy="-9" fill="#1B0F3A" opacity="0.5" aria-hidden="true" />
+                <text y="19" text-anchor="middle">A3</text>
+              </g>
+            </g>
+            <g class="field" transform="translate(320.5 139.5)" data-note="Bb3" data-freq="233.08" role="button" tabindex="0" aria-label="Play Bb3">
+              <g class="field-body">
+                <circle class="field-face" r="40" fill="url(#steel)" stroke="rgba(173,177,243,0.4)" stroke-width="1.5" />
+                <circle r="6" cy="-9" fill="#1B0F3A" opacity="0.5" aria-hidden="true" />
+                <text y="19" text-anchor="middle">Bb3</text>
+              </g>
+            </g>
+            <g class="field" transform="translate(358 230)" data-note="C4" data-freq="261.63" role="button" tabindex="0" aria-label="Play C4">
+              <g class="field-body">
+                <circle class="field-face" r="40" fill="url(#steel)" stroke="rgba(173,177,243,0.4)" stroke-width="1.5" />
+                <circle r="6" cy="-9" fill="#1B0F3A" opacity="0.5" aria-hidden="true" />
+                <text y="19" text-anchor="middle">C4</text>
+              </g>
+            </g>
+            <g class="field" transform="translate(320.5 320.5)" data-note="D4" data-freq="293.66" role="button" tabindex="0" aria-label="Play D4">
+              <g class="field-body">
+                <circle class="field-face" r="40" fill="url(#steel)" stroke="rgba(173,177,243,0.4)" stroke-width="1.5" />
+                <circle r="6" cy="-9" fill="#1B0F3A" opacity="0.5" aria-hidden="true" />
+                <text y="19" text-anchor="middle">D4</text>
+              </g>
+            </g>
+            <g class="field" transform="translate(230 358)" data-note="E4" data-freq="329.63" role="button" tabindex="0" aria-label="Play E4">
+              <g class="field-body">
+                <circle class="field-face" r="40" fill="url(#steel)" stroke="rgba(173,177,243,0.4)" stroke-width="1.5" />
+                <circle r="6" cy="-9" fill="#1B0F3A" opacity="0.5" aria-hidden="true" />
+                <text y="19" text-anchor="middle">E4</text>
+              </g>
+            </g>
+            <g class="field" transform="translate(139.5 320.5)" data-note="F4" data-freq="349.23" role="button" tabindex="0" aria-label="Play F4">
+              <g class="field-body">
+                <circle class="field-face" r="40" fill="url(#steel)" stroke="rgba(173,177,243,0.4)" stroke-width="1.5" />
+                <circle r="6" cy="-9" fill="#1B0F3A" opacity="0.5" aria-hidden="true" />
+                <text y="19" text-anchor="middle">F4</text>
+              </g>
+            </g>
+            <g class="field" transform="translate(102 230)" data-note="G4" data-freq="392" role="button" tabindex="0" aria-label="Play G4">
+              <g class="field-body">
+                <circle class="field-face" r="40" fill="url(#steel)" stroke="rgba(173,177,243,0.4)" stroke-width="1.5" />
+                <circle r="6" cy="-9" fill="#1B0F3A" opacity="0.5" aria-hidden="true" />
+                <text y="19" text-anchor="middle">G4</text>
+              </g>
+            </g>
+            <g class="field" transform="translate(139.5 139.5)" data-note="A4" data-freq="440" role="button" tabindex="0" aria-label="Play A4">
+              <g class="field-body">
+                <circle class="field-face" r="40" fill="url(#steel)" stroke="rgba(173,177,243,0.4)" stroke-width="1.5" />
+                <circle r="6" cy="-9" fill="#1B0F3A" opacity="0.5" aria-hidden="true" />
+                <text y="19" text-anchor="middle">A4</text>
+              </g>
+            </g>
+
+            <!-- Ding: the heart of the instrument -->
+            <g class="field ding" transform="translate(230 230)" data-note="D3" data-freq="146.83" role="button" tabindex="0" aria-label="Play the ding, D3">
+              <g class="ding-idle">
+                <g class="ding-body">
+                  <circle class="field-face" r="52" fill="url(#dingGrad)" stroke="rgba(255,217,138,0.7)" stroke-width="1.5" />
+                  <circle r="30" fill="#FFFFFF" opacity="0.10" aria-hidden="true" />
+                  <text class="ding-label" y="5" text-anchor="middle">D3</text>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
         </div>
       </div>
     </header>
 
-    <!-- ===== FEATURES ===== -->
-    <section class="features" id="features">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Features</span>
-          <h2></h2>Alles was du brauchst.</h2>
-          <p>Fünf leistungsstarke Tools für Handpan-Enthusiasten.</p>
+    <main id="main">
+      <!-- ===== TEACHER ===== -->
+      <section class="teacher" id="teacher">
+        <div class="container teacher-inner">
+          <figure class="teacher-photo" data-reveal="left">
+            <img
+              src="assets/mari-hartig-portrait.webp"
+              alt="Mari Hartig smiling in sunglasses, balancing a handpan above her head"
+              width="840"
+              height="900"
+              data-parallax="0.05"
+            />
+          </figure>
+          <div class="teacher-copy" data-reveal-stagger>
+            <h2 class="teacher-title">Meet Mari.</h2>
+            <p>
+              Hi, my name is Mari. I discovered the handpan one year before the pandemic — and during
+              those years it became my survival toolkit, helping me stay grounded and creative.
+            </p>
+            <p>
+              My musical roots are in percussion and drums. I started drumming at six years old and
+              have played in several bands over the years. These days I wander Berlin and hop into
+              jam sessions whenever I can.
+            </p>
+            <p>
+              I'm a proud member of the queer community, celebrating diversity and authenticity in
+              both life and music — in our courses as much as on the instruments.
+            </p>
+            <div class="teacher-actions">
+              <a
+                class="btn btn-primary"
+                href="mailto:mari@handpan.school?subject=Handpan%20Course&body=Course%3A%20%5BCourse%20Name%5D%0ADate%3A%20%5BCourse%20Date%5D"
+                >Contact Mari</a
+              >
+              <a class="text-link" href="https://handpan.school/mari-hartig/">Read her full story</a>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="features-grid">
-          <!-- Feature 1: Play-Along Tab -->
-          <article class="feature-card feature-highlight" data-feature></article>
-            <div class="feature-icon">
-              <svg viewBox="0 0 64 64" fill="none">
-                <rect x="8" y="12" width="6" height="40" rx="2" fill="#FFB400" class="bar bar-1" />
-                <rect x="20" y="8" width="6" height="48" rx="2" fill="#974CFF" class="bar bar-2" />
-                <rect x="32" y="20" width="6" height="24" rx="2" fill="#3DBFE2" class="bar bar-3" />
-                <rect x="44" y="16" width="6" height="32" rx="2" fill="#3FCC86" class="bar bar-4" />
-              </svg>
-            </div>
-            <h3></h3>Animated Play-Along Tab</h3>
-            <p class="feature-desc">
-              Schau dir die Noten an, während sie fallen — wie bei Guitar Hero, aber für Handpan. Mit animiertem Handpan-Grafik unten und farbcodierten Notationen.
+      <!-- ===== APP ===== -->
+      <section class="app" id="app">
+        <div class="container">
+          <div class="app-panel" data-reveal="zoom">
+            <h2 class="app-title">Take the rhythm with you.</h2>
+            <p class="section-lead">
+              The handpan.school app is your practice companion between classes — tabs, scales and a
+              playable handpan, running straight in your browser.
             </p>
-            <ul class="feature-list">
-              <li>Fallende-Noten-Visualisierung</li>
-              <li></li>Handpan-Grafik mit Ding & Tonefields</li>
-              <li>Farbcodi</li>erte Effekte (Ghost, Harmonics…)</li>
-              <li>Built-in Songs zum Mitspielen</li>
-            </ul>
-            <a href="#notation" class="feature-link">Mehr erfahren →</a>
-          </article>
 
-          <!-- Feature 2: Notepan -->
-          <article class="feature-card" data-feature></article>
-            <div class="feature-icon icon-blue">
-              <svg viewBox="0 0 64 64" fill="none">
-                <rect x="10" y="8" width="44" height="48" rx="4" stroke="#3DBFE2" stroke-width="3" />
-                <line x1="10" y1="20" x2="54" y2="20" stroke="#3DBFE2" stroke-width="2" />
-                <line x1="24" y1="20" x2="24" y2="56" stroke="#3DBFE2" stroke-width="2" opacity="0.5" />
-                <circle cx="17" cy="32" r="3" fill="#3DBFE2" />
-                <circle cx="17" cy="44" r="3" fill="#3DBFE2" />
-                <circle cx="37" cy="38" r="3" fill="#3DBFE2" opacity="0.5" />
-              </svg>
+            <div class="app-grid" data-reveal-stagger>
+              <article class="app-feature">
+                <h3>Virtual handpan</h3>
+                <p>Strike a tone field and hear it sing — a playable handpan with real instrument tones.</p>
+              </article>
+              <article class="app-feature">
+                <h3>Songs &amp; tabs</h3>
+                <p>Play along with tabs, keep your favourites in My Songs and write your own in the tablature editor.</p>
+              </article>
+              <article class="app-feature">
+                <h3>Scales</h3>
+                <p>Browse scales, see every note at a glance and build your own in the scale editor.</p>
+              </article>
+              <article class="app-feature">
+                <h3>Metronome</h3>
+                <p>Train your inner rhythm with a metronome that flexes with your practice.</p>
+              </article>
+              <article class="app-feature">
+                <h3>Strobe tuner</h3>
+                <p>Bring your instrument back to pitch in seconds with the strobe display.</p>
+              </article>
+              <article class="app-feature">
+                <h3>Community</h3>
+                <p>Share what you play in the feed and swap ideas with other students in the chat.</p>
+              </article>
             </div>
-            <h3></h3>Notepan — Tablatur-Editor</h3>
-            <p class="feature-desc">
-              Erstelle eigene Tablaturen mit einem intelligenten Grid-System. Schreib deine Songs mit Noten, Annotationen, Tempoänderungen und Abschnitten.
-            </p>
-            <ul class="feature-list">
-              <li></li>Grid-basierter Editor (Zellen pro Hand)</li>
-              <li>Tastatur-Shortcuts & Touch-Pad support</li>
-              <li></li>Noten, Ghost Notes, Effekte & Percussion</li>
-              <li></li>Undo/Redo, Copy/Paste, Sektionen</li>
-            </ul>
-          </article>
 
-          <!-- Feature 3: Handpan Player -->
-          <article class="feature-card" data-feature></article>
-            <div class="feature-icon icon-green">
-              <svg viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="32" r="22" stroke="#3FCC86" stroke-width="3" />
-                <circle cx="32" cy="32" r="10" stroke="#3FCC86" stroke-width="2" opacity="0.5" />
-                <path d="M28 24 L42 32 L28 40Z" fill="#3FCC86" />
-              </svg>
+            <div class="app-cta">
+              <a class="btn btn-primary btn-lg" href="app/">Open the app</a>
+              <p class="app-note">Nothing to install — it opens instantly in your browser.</p>
             </div>
-            <h3></h3>Handpan Player & Scale Builder</h3>
-            <p class="feature-desc">
-              Spiele auf einem virtuellen Handpan — wahlweise mit vorgefertigten Skalen oder baue deine eigene Custom-Scale zusammen.
-            </p>
-            <ul class="feature-list">
-              <li>Preset Scales (D Kurd, E Major…)</li>
-              <li></li>Custom Scale Builder (Note für Note)</li>
-              <li>Virtuelle Handpan-Interaktion</li>
-              <li></li>Teilen via Share-Link</li>
-            </ul>
-          </article>
-
-          <!-- Feature 4: Metronome -->
-          <article class="feature-card" data-feature></article>
-            <div class="feature-icon icon-purple">
-              <svg viewBox="0 0 64 64" fill="none">
-                <polygon points="32,6 38,24 56,24 42,36 48,54 32,42 16,54 22,36 8,24 26,24" stroke="#974CFF" stroke-width="3" fill="none" />
-                <circle cx="32" cy="30" r="6" fill="#974CFF" opacity="0.5" />
-              </svg>
-            </div>
-            <h3>Rhythmus-Metronom</h3>
-            <p class="feature-desc">
-              Übe Rhythmen mit dem "Rhythmic Alphabet" — Inspired by Benny Greb. Jedes Buchstaben-Symbol steht für ein Rhythmus-Muster über dem Pulse.
-            </p>
-            <ul class="feature-list">
-              <li></li>30–240 BPM, 4/4 · 3/4 · 6/8</li>
-              <li>Rhythmisches Alphabet (A–Z)</li>
-              <li></li>Accent / Ghost / Normal Dynamics</li>
-              <li>Buchstaben-Picker zum Komponieren</li>
-            </ul>
-          </article>
-
-          <!-- Feature 5: Strobe Tuner -->
-          <article class="feature-card feature-highlight" data-feature></article>
-            <div class="feature-icon icon-orange">
-              <svg viewBox="0 0 64 64" fill="none">
-                <rect x="8" y="16" width="3" height="32" rx="1.5" fill="#FFB400" />
-                <rect x="16" y="12" width="3" height="40" rx="1.5" fill="#FFB400" opacity="0.8" />
-                <rect x="24" y="20" width="3" height="24" rx="1.5" fill="#FFB400" opacity="0.6" />
-                <rect x="32" y="8" width="3" height="48" rx="1.5" fill="#FFB400" />
-                <rect x="40" y="18" width="3" height="28" rx="1.5" fill="#FFB400" opacity="0.7" />
-                <rect x="48" y="14" width="3" height="36" rx="1.5" fill="#FFB400" opacity="0.9" />
-                <rect x="56" y="22" width="3" height="20" rx="1.5" fill="#FFB400" opacity="0.5" />
-              </svg>
-            </div>
-            <h3></h3>Strobe Tuner</h3>
-            <p class="feature-desc">
-              Stimme dein Handpan auf ±0.1 Cent genau — wie ein professioneller Stroboskop-Tuner. Analysiere Grundton, Oktave & Quinte in Echtzeit über das Mikrofon.
-            </p>
-            <ul class="feature-list">
-              <li>Echtzeit-Strobe-Bänder (Fundamental, Oktave, 12er)</li>
-              <li>Spektrogramm & Oberton-Analyse</li>
-              <li></li>Stimm-Log mit Trend-Pfeilen</li>
-              <li></li>Scale Mode für ganze Handpans</li>
-            </ul>
-            <a href="#app" class="feature-link">Jetzt ausprobieren →</a>
-          </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== NOTATION SECTION ===== -->
-    <section class="notation" id="notation">
-      <div class="container notation-inner">
-        <div class="notation-content">
-          <span class="section-tag">Notation</span>
-          <h2></h2>Ein System. Ein Alphabet.</h2>
-          <p></p>
-            Unsere Handpan-Notation ist speziell für das Instrument entwickelt. 
-            Zahlen für Tonefields, Buchstaben für Percussion, Modifier für Effekte — alles in einem intuitiven System.
+      <!-- ===== ABOUT ===== -->
+      <section class="about" id="about">
+        <div class="container about-inner">
+          <h2 data-reveal>Come as you are.</h2>
+          <div class="about-copy" data-reveal-stagger>
+            <p>
+              Our school provides a warm, inclusive space for anyone eager to explore the mesmerizing
+              world of the handpan. Whether you're picking up a drum for the first time or you're an
+              advanced player seeking new challenges, we offer classes for every skill level.
+            </p>
+            <p>
+              Located in the creative heart of Berlin, we play together, swap stories and cheer each
+              other on — because music only grows louder when it's shared.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== COURSES ===== -->
+      <section class="courses" id="courses">
+        <div class="container">
+          <h2 data-reveal>Courses &amp; workshops</h2>
+          <p class="section-lead" data-reveal data-reveal-delay="120">
+            Small groups, open Q&amp;A, peer sharing — and a handpan provided on site, so all you
+            bring is yourself.
           </p>
-          
-          <div class="notation-grid">
-            <div class="notation-item">
-              <span class="notation-key">0–9</span>
-              <span class="notation-value">Tonefields (Notes)</span>
-            </div>
-            <div class="notation-item">
-              <span class="notation-key">D</span>
-              <span class="notation-value">Ding (Center Note)</span>
-            </div>
-            <div class="notation-item">
-              <span class="notation-key">P T F S K</span>
-              <span class="notation-value">Percussion (Palm Mute, Tak, Fist, Slap, Knock)</span>
-            </div>
-            <div class="notation-item">
-              <span class="notation-key">• O H M R G</span>
-              <span class="notation-value">Effects (Ghost, Harmonics, Roll, Grace Note)</span>
-            </div>
+
+          <div class="course-list" data-reveal-stagger>
+            <article class="course">
+              <div class="course-main">
+                <h3><a href="https://handpan.school/beginner-course-handpan-workshop-berlin/">Beginner Course</a></h3>
+                <p>
+                  Basic hand positioning and striking techniques, terms and vocabulary, rhythm drills
+                  and your first melodies — playable pieces after just a few hours. The handpan is
+                  provided on site.
+                </p>
+              </div>
+              <div class="course-meta">
+                <span class="course-price">40 €</span>
+                <span class="course-duration">60 min</span>
+              </div>
+            </article>
+
+            <article class="course">
+              <div class="course-main">
+                <h3><a href="https://handpan.school/exclusive-handpan-workshops-for-females-lesbians-intersex-non-binary-trans-agender-flinta-berlin/">FLINTA* Workshops</a></h3>
+                <p>
+                  Exclusive handpan workshops for females, lesbians, intersex, non-binary, trans and
+                  agender folks — and anyone who lives outside the binary. A safe space for graceful
+                  rhythms.
+                </p>
+              </div>
+              <div class="course-meta">
+                <span class="course-price">Safe space</span>
+                <span class="course-duration">
+                  <a class="text-link" href="#teacher">Talk to Mari</a>
+                </span>
+              </div>
+            </article>
+
+            <article class="course">
+              <div class="course-main">
+                <h3><a href="https://handpan.school/amara-handpan-master-course-berlin/">E Amara 20 Mastery Course</a></h3>
+                <p>
+                  Learn to compose your very own piece on the Amara: slaps, taks, ghost notes,
+                  harmonic taps and finger rolls, dynamic playing and fresh rhythmic patterns —
+                  ending with a finished composition of your own.
+                </p>
+              </div>
+              <div class="course-meta">
+                <span class="course-price">Advanced</span>
+                <span class="course-duration">Bring your Amara</span>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="notation-visual">
-          <div class="alphabet-wheel">
-            <!-- Alphabet visualization -->
-            <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="160" cy="160" r="140" stroke="#ADB1F3" stroke-width="1" opacity="0.3" />
-              <circle cx="160" cy="160" r="100" stroke="#ADB1F3" stroke-width="1" opacity="0.2" />
-              <circle cx="160" cy="160" r="60" stroke="#FFB400" stroke-width="1.5" opacity="0.3" />
-              
-              <!-- A-Z letters around -->
-              <text x="160" y="42" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold">A</text>
-              <text x="222" y="58" text-anchor="middle" fill="#ADB1F3" font-size="14">B</text>
-              <text x="262" y="98" text-anchor="middle" fill="#ADB1F3" font-size="14">C</text>
-              <text x="278" y="150" text-anchor="middle" fill="#ADB1F3" font-size="14">D</text>
-              <text x="262" y="202" text-anchor="middle" fill="#ADB1F3" font-size="14">E</text>
-              <text x="222" y="252" text-anchor="middle" fill="#ADB1F3" font-size="14">F</text>
-              <text x="160" y="282" text-anchor="middle" fill="#ADB1F3" font-size="14">G</text>
-              <text x="98" y="252" text-anchor="middle" fill="#ADB1F3" font-size="14">H</text>
-              <text x="58" y="202" text-anchor="middle" fill="#ADB1F3" font-size="14">I</text>
-              <text x="42" y="150" text-anchor="middle" fill="#ADB1F3" font-size="14">J</text>
-              <text x="58" y="98" text-anchor="middle" fill="#ADB1F3" font-size="14">K</text>
-              <text x="98" y="58" text-anchor="middle" fill="#ADB1F3" font-size="14">L</text>
-              <text x="160" y="28" text-anchor="middle" fill="#FFB400" font-size="12" font-weight="600">A–Z + –</text>
-            </svg>
+      </section>
+
+      <!-- ===== COMMUNITY ===== -->
+      <section class="community" id="community">
+        <div class="container community-inner" data-reveal-stagger>
+          <div class="community-book">
+            <h2>Book your spot.</h2>
+            <p>
+              Ready to start drumming on the handpan? The best way to book a class is to join our
+              Signal group — it's also a great place to chat with us and connect with other students.
+            </p>
+            <div class="community-actions">
+              <a
+                class="btn btn-primary"
+                href="https://signal.group/#CjQKINRIdETt5N7QuBRjkQl8GBT3XfkRq8Jc_L9meDs1uoxpEhBiZ9eiK43kMfbXsxgJAyUV"
+                >Join the Signal group</a
+              >
+              <a class="btn btn-ghost" href="https://atmo.rsvp/p/handpan.school">See upcoming classes</a>
+            </div>
+          </div>
+          <div class="community-place">
+            <h3>Finding us</h3>
+            <p>
+              Take the <span class="chip">U6</span> to Holzhauser Straße, then the
+              <span class="chip">X33</span> towards Spandau. Or take the <span class="chip">U8</span>
+              to Rathaus Reinickendorf and transfer to the <span class="chip">X33</span> towards
+              Spandau.
+            </p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== ABOUT SECTION ===== -->
-    <section class="about" id="about">
-      <div class="container">
-        <div class="about-header">
-          <span class="section-tag">Über das Projekt</span>
-          <h2>Für die Handpan-Community.</h2>
-
-        </div>
-
-
-
-
-      </div>
-    </section>
-
-    <!-- ===== CTA SECTION ===== -->
-    <section class="cta" id="app">
-      <div class="container cta-inner">
-        <h2>Bereit, dein Handpan-Level zu steigern?</h2>
-
-        <div class="cta-actions">
-
-        </div>
-      </div>
-    </section>
+    </main>
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
-      <div class="container footer-inner">
-        <div class="footer-left">
-          <img
-            src="assets/logo-white.svg"
-            alt="handpan.school"
-            width="120"
-            height="48"
-            loading="lazy"
-          />
-
+      <div class="container footer-inner" data-reveal-stagger>
+        <div class="footer-brand">
+          <img class="logo-light" src="assets/logo-white.svg" alt="handpan.school" width="104" height="35" loading="lazy" />
+          <img class="logo-dark" src="assets/logo-black.svg" alt="" width="104" height="35" loading="lazy" aria-hidden="true" />
+          <p>Graceful rhythms for every heartbeat.</p>
         </div>
-        <div class="footer-right">
-          <a href="#features">Features</a>
-          <a href="#notation">Notation</a>
-          <a href="#about">About</a>
+        <nav class="footer-col" aria-label="School">
+          <h3>School</h3>
+          <a href="#teacher">Mari</a>
+          <a href="app/">App</a>
+          <a href="#courses">Courses</a>
+          <a href="#community">Community</a>
+        </nav>
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="https://handpan.school/">handpan.school</a>
+          <a href="https://handpan.school/handpan-terms-terminology/">Handpan terms</a>
+          <a href="https://handpan.school/handpan-makers-list/">Makers list</a>
+        </nav>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="mailto:mari@handpan.school">mari@handpan.school</a>
+          <a
+            href="https://signal.group/#CjQKINRIdETt5N7QuBRjkQl8GBT3XfkRq8Jc_L9meDs1uoxpEhBiZ9eiK43kMfbXsxgJAyUV"
+            >Signal group</a
+          >
         </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© <span id="year">2026</span> handpan.school</p>
+        <p>Made with rhythm in Berlin.</p>
       </div>
     </footer>
 

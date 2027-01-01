@@ -1,0 +1,18 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Metronome and tools -->
+  <circle cx="60" cy="60" r="40" fill="currentColor" opacity="0.1"/>
+  
+  <!-- Metronome body -->
+  <path d="M50 85L55 45L65 45L70 85H50Z" fill="currentColor" opacity="0.8"/>
+  
+  <!-- Metronome pendulum -->
+  <line x1="60" y1="45" x2="60" y2="30" stroke="currentColor" stroke-width="3"/>
+  <circle cx="60" cy="30" r="5" fill="currentColor"/>
+  
+  <!-- Tuning fork -->
+  <path d="M85 50V70M85 70Q80 75, 85 80M85 70Q90 75, 85 80" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <line x1="85" y1="80" x2="85" y2="90" stroke="currentColor" stroke-width="3"/>
+  
+  <!-- Waveform -->
+  <path d="M30 70 Q35 60, 40 70 Q45 80, 50 70" stroke="currentColor" stroke-width="2" fill="none" opacity="0.6"/>
+</svg>

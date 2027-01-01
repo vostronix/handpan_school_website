@@ -1,0 +1,20 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Handpan with sound waves -->
+  <circle cx="60" cy="60" r="35" fill="currentColor" opacity="0.2"/>
+  <circle cx="60" cy="60" r="25" fill="currentColor" opacity="0.3"/>
+  
+  <!-- Handpan notes -->
+  <circle cx="50" cy="55" r="4" fill="currentColor"/>
+  <circle cx="60" cy="50" r="4" fill="currentColor"/>
+  <circle cx="70" cy="55" r="4" fill="currentColor"/>
+  <circle cx="55" cy="65" r="4" fill="currentColor"/>
+  <circle cx="65" cy="65" r="4" fill="currentColor"/>
+  
+  <!-- Sound waves -->
+  <path d="M85 60 Q90 50, 95 60 Q100 70, 105 60" stroke="currentColor" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M90 50 Q95 40, 100 50 Q105 60, 110 50" stroke="currentColor" stroke-width="2" fill="none" opacity="0.4"/>
+  
+  <!-- Play button -->
+  <circle cx="35" cy="85" r="12" fill="currentColor" opacity="0.8"/>
+  <path d="M32 80L42 85L32 90V80Z" fill="white"/>
+</svg>

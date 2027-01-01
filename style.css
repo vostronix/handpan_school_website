@@ -1,881 +1,1595 @@
-/* ===== CSS Variables & Reset ===== */
+/* ===== handpan.school landing — deep violet night, heartbeat amber ===== */
+
 :root {
-  /* Brand Colors */
-  --primary: #432787;
-  --primary-dark: #4B3060;
-  --secondary: #ADB1F3;
-  --accent: #FFB400;
-  --purple: #974CFF;
-  --green: #3FCC86;
-  --blue: #3DBFE2;
-  --red: #FF5151;
+  /* Brand palette (docs/style/brand.md) */
+  --bg: #150b2c;
+  --bg-soft: #1e1240;
+  --violet: #432787;
+  --lavender: #adb1f3;
+  --amber: #ffb400;
+  --amber-soft: #ffc242;
+  --text: #f5f2ff;
+  --text-muted: #b7b2d8;
 
-  /* Light Mode */
-  --bg: #432787;
-  --bg-card: rgba(67, 39, 135, 0.6);
-  --bg-glass: rgba(255, 255, 255, 0.08);
-  --text: #FFFFFF;
-  --text-muted: rgba(255, 255, 255, 0.7);
-  --border: rgba(173, 177, 243, 0.2);
-  --shadow: rgba(0, 0, 0, 0.2);
+  --border: rgba(173, 177, 243, 0.16);
+  --glass: rgba(21, 11, 44, 0.72);
 
-  /* Typography */
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  /* Amber as ink (text, borders, focus): the bright brand amber on the night,
+     a deeper ochre on the day so it keeps its contrast. Surfaces keep --amber. */
+  --amber-ink: #ffb400;
 
-  /* Spacing */
-  --container-max: 1200px;
-  --section-gap: 120px;
+  color-scheme: dark;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --container: 1120px;
+  --radius: 20px;
+  --nav-height: 72px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111111;
-    --bg-card: rgba(17, 17, 17, 0.8);
-    --bg-glass: rgba(255, 255, 255, 0.04);
-    --text: #FFDDEE;
-    --text-muted: rgba(255, 221, 238, 0.6);
-    --border: rgba(67, 39, 135, 0.3);
-    --shadow: rgba(0, 0, 0, 0.4);
-  }
+/* ===== Light theme ===== */
+/* A calm daylight counterpart of the night sky: the same brand hues on warm
+   paper. The nav toggle flips data-theme on <html>; the inline head script
+   applies the saved (or system-preferred) choice before first paint and
+   script.js persists it. */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f2fb;
+  --bg-soft: #fbfaff;
+  --lavender: #5a5ea6;
+  --amber-ink: #8a5a00;
+  --text: #24163f;
+  --text-muted: #575179;
+  --border: rgba(67, 39, 135, 0.16);
+  --glass: rgba(251, 250, 255, 0.8);
 }
 
-/* Dark Mode Override via class */
-[data-theme="dark"] {
-  --bg: #111111;
-  --bg-card: rgba(17, 17, 17, 0.8);
-  --bg-glass: rgba(255, 255, 255, 0.04);
-  --text: #FFDDEE;
-  --text-muted: rgba(255, 221, 238, 0.6);
-  --border: rgba(67, 39, 135, 0.3);
+/* Day sky: the aurora dims to a tint, the stars go away, the waves and the
+   grain soften. The city silhouette stays — a dusk city under a light sky. */
+[data-theme="light"] .ambient-aurora {
+  background: radial-gradient(1100px 720px at 82% -12%, rgba(67, 39, 135, 0.14), transparent 62%);
 }
 
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+[data-theme="light"] .ambient-aurora-b {
+  background: radial-gradient(900px 640px at -12% 26%, rgba(151, 76, 255, 0.06), transparent 60%);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+[data-theme="light"] .ambient-grain {
+  opacity: 0.035;
 }
 
-body {
-  font-family: var(--font-family);
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  overflow-x: hidden;
-  transition: background-color 0.4s ease, color 0.4s ease;
+[data-theme="light"] .night-layer {
+  display: none;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+[data-theme="light"] .ambient-waves .wave-a {
+  stroke: rgba(67, 39, 135, 0.14);
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+[data-theme="light"] .ambient-waves .wave-b {
+  stroke: rgba(138, 90, 0, 0.12);
+}
+
+/* The instrument keeps its dark steel in both themes; only its halo softens. */
+[data-theme="light"] .hero-logo {
+  filter: drop-shadow(0 12px 30px rgba(67, 39, 135, 0.16));
+}
+
+[data-theme="light"] .note-particle {
+  text-shadow: none;
+}
+
+[data-theme="light"] .note-particle--ding {
+  color: var(--amber-ink);
+  text-shadow: none;
+}
+
+[data-theme="light"] .hero-hint {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .btn-ghost {
+  border-color: rgba(67, 39, 135, 0.35);
+}
+
+[data-theme="light"] .chip {
+  border-color: rgba(67, 39, 135, 0.35);
+}
+
+[data-theme="light"] .text-link {
+  text-decoration-color: rgba(67, 39, 135, 0.4);
+}
+
+[data-theme="light"] .app-panel {
+  border-color: var(--border);
+  background: linear-gradient(135deg, rgba(67, 39, 135, 0.07), rgba(255, 255, 255, 0.7));
+}
+
+[data-theme="light"] .footer-bottom {
+  color: var(--text-muted);
+}
+
+/* Logo swap: the white logo for the night, the black one for the day. */
+img.logo-dark {
+  display: none;
+}
+
+[data-theme="light"] img.logo-light {
+  display: none;
+}
+
+[data-theme="light"] img.logo-dark {
   display: block;
 }
 
-/* ===== Container ===== */
-.container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 24px;
+/* ===== Theme toggle ===== */
+.theme-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
 }
 
-/* ===== Navbar ===== */
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: rgba(67, 39, 135, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  transition: all 0.3s ease;
+.theme-toggle:hover {
+  color: var(--amber-ink);
+  border-color: var(--amber-ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  .navbar {
-    background: rgba(17, 17, 17, 0.9);
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The icon shows the mode you would switch to: a sun in the night, a moon in
+   the day. */
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-[data-theme="dark"] .navbar {
-  background: rgba(17, 17, 17, 0.9);
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+  /* clip, not hidden: hidden would turn body into a non-scrolling scroll
+     container and break position: sticky on the nav. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 72px;
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
-.nav-logo img {
-  height: 36px;
-  width: auto;
+a {
+  color: var(--lavender);
+  text-decoration: none;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  list-style: none;
+::selection {
+  background: var(--amber);
+  color: #241303;
 }
 
-.nav-links a {
-  font-size: 15px;
+:focus-visible {
+  outline: 2px solid var(--amber-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--amber);
+  color: #241303;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+}
+
+/* ===== Ambient background ===== */
+/* A fixed, non-interactive layer stack behind everything: two slow-breathing
+   aurora glows (the page's night sky), a faint amber heartbeat glow and a
+   film-grain texture. Pure CSS, so it survives without JavaScript; under
+   reduced motion the glows stay but stop drifting and pulsing. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient > div {
+  position: absolute;
+  inset: 0;
+}
+
+.ambient-aurora {
+  background: radial-gradient(1100px 720px at 82% -12%, rgba(67, 39, 135, 0.5), transparent 62%);
+}
+
+.ambient-aurora-b {
+  background: radial-gradient(900px 640px at -12% 26%, rgba(151, 76, 255, 0.1), transparent 60%);
+}
+
+.ambient-heartbeat {
+  background: radial-gradient(58% 46% at 50% 62%, rgba(255, 180, 0, 0.09), transparent 70%);
+}
+
+.ambient-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-aurora {
+    animation: auroraDrift 30s ease-in-out infinite alternate;
+  }
+
+  .ambient-aurora-b {
+    animation: auroraDriftB 40s ease-in-out infinite alternate;
+  }
+
+  /* The ding's double-thump, stretched across the whole page. */
+  .ambient-heartbeat {
+    animation: heartbeatGlow 0.92s ease-in-out infinite;
+  }
+}
+
+@keyframes auroraDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-3%, 4%, 0) scale(1.14);
+  }
+}
+
+@keyframes auroraDriftB {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1);
+  }
+}
+
+@keyframes heartbeatGlow {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  14% {
+    opacity: 0.9;
+  }
+  28% {
+    opacity: 0.3;
+  }
+  42% {
+    opacity: 0.65;
+  }
+  56% {
+    opacity: 0.25;
+  }
+}
+
+/* Liquid ink blobs: three slow-morphing violet, amber and lavender shapes that
+   breathe like ink dropped in water. They live in the ambient stack, behind
+   everything. The morph animates border-radius and transform only — no filter
+   blur — so the layers stay cheap; the radial gradients feather the edges.
+   Under reduced motion the blobs settle into static glows. */
+.ambient > .ambient-blob-a,
+.ambient > .ambient-blob-b,
+.ambient > .ambient-blob-c {
+  inset: auto;
+  will-change: transform;
+}
+
+.ambient-blob-a {
+  top: -14%;
+  left: -10%;
+  width: 48vmax;
+  height: 48vmax;
+  background: radial-gradient(
+    closest-side,
+    rgba(151, 76, 255, 0.14),
+    rgba(67, 39, 135, 0.07) 55%,
+    transparent 78%
+  );
+}
+
+.ambient-blob-b {
+  right: -12%;
+  bottom: -16%;
+  width: 42vmax;
+  height: 42vmax;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 180, 0, 0.09),
+    rgba(222, 141, 0, 0.04) 55%,
+    transparent 78%
+  );
+}
+
+.ambient-blob-c {
+  top: 34%;
+  left: 46%;
+  width: 30vmax;
+  height: 30vmax;
+  background: radial-gradient(closest-side, rgba(173, 177, 243, 0.08), transparent 75%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-blob-a {
+    animation: blobMorphA 36s ease-in-out infinite alternate;
+  }
+
+  .ambient-blob-b {
+    animation: blobMorphB 44s ease-in-out infinite alternate;
+  }
+
+  .ambient-blob-c {
+    animation: blobMorphC 30s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes blobMorphA {
+  0% {
+    border-radius: 42% 58% 61% 39% / 45% 46% 54% 55%;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 61% 39% 44% 56% / 52% 60% 40% 48%;
+    transform: translate3d(5%, 7%, 0) rotate(38deg) scale(1.1);
+  }
+  100% {
+    border-radius: 50% 50% 38% 62% / 61% 39% 58% 42%;
+    transform: translate3d(-4%, 3%, 0) rotate(-22deg) scale(0.94);
+  }
+}
+
+@keyframes blobMorphB {
+  0% {
+    border-radius: 55% 45% 42% 58% / 48% 55% 45% 52%;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 40% 60% 56% 44% / 60% 42% 58% 40%;
+    transform: translate3d(-6%, -5%, 0) rotate(-30deg) scale(1.12);
+  }
+  100% {
+    border-radius: 60% 40% 48% 52% / 42% 58% 40% 60%;
+    transform: translate3d(4%, -7%, 0) rotate(26deg) scale(0.92);
+  }
+}
+
+@keyframes blobMorphC {
+  0% {
+    border-radius: 48% 52% 58% 42% / 56% 44% 52% 48%;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 58% 42% 40% 60% / 44% 58% 46% 54%;
+    transform: translate3d(4%, -6%, 0) rotate(50deg) scale(1.15);
+  }
+  100% {
+    border-radius: 42% 58% 54% 46% / 60% 40% 56% 44%;
+    transform: translate3d(-5%, 4%, 0) rotate(-40deg) scale(0.9);
+  }
+}
+
+/* Slow sound waves: two thin, braided sine lines drifting across the night —
+   the music made visible, at a whisper. The svg is twice the viewport wide and
+   the drift shifts it by exactly one tile, so the loop is seamless. */
+.ambient > .ambient-waves {
+  inset: auto;
+  top: 26%;
+  left: 0;
+  right: 0;
+  height: 340px;
+  overflow: hidden;
+}
+
+.ambient-waves svg {
+  width: 200%;
+  height: 100%;
+}
+
+.ambient-waves .wave {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.ambient-waves .wave-a {
+  stroke: rgba(173, 177, 243, 0.1);
+}
+
+.ambient-waves .wave-b {
+  stroke: rgba(255, 180, 0, 0.07);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-waves svg {
+    animation: waveDrift 90s linear infinite;
+  }
+}
+
+@keyframes waveDrift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Heartbeat ripples: script.js releases a soft halo and one thin water ring
+   at a random spot on every lub-dub, in phase with the heartbeatGlow cycle.
+   Behind content, like the ambient stack; nothing spawns under reduced
+   motion. */
+.ember-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* One slow, thin water ring released with each heartbeat — a ripple on the
+   night, never a burst. script.js spawns these in phase with the glow. */
+.ripple-ping {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 180, 0, 0.4);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Soft amber halo that pings outward together with each particle ring. */
+.ring-halo {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  margin: -95px 0 0 -95px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 180, 0, 0.2),
+    rgba(255, 180, 0, 0.05) 55%,
+    transparent 72%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ===== Night sky layer ===== */
+/* script.js scatters a quiet field of stars behind everything; a minority
+   twinkle on a slow CSS loop, the rest stay still. Reduced motion keeps the
+   stars exactly as they are. */
+.night-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--lavender);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-star--tw {
+    animation: starTwinkle var(--tw-duration, 7s) ease-in-out infinite;
+    animation-delay: var(--tw-delay, 0s);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ===== Floating note particles ===== */
+/* Every strike lifts the note's name off its tone field and lets it drift up
+   and fade — the sound made visible. script.js spawns these; reduced motion
+   keeps them away. */
+.note-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.note-particle {
+  position: absolute;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 65, "WONK" 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--lavender);
+  text-shadow: 0 0 14px rgba(173, 177, 243, 0.55);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.note-particle--ding {
+  color: var(--amber);
+  text-shadow: 0 0 16px rgba(255, 180, 0, 0.6);
+}
+
+/* ===== Type ===== */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 65, "WONK" 1;
   font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 5.6vw, 4.4rem);
+  max-width: 15ch;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+p {
+  max-width: 66ch;
+}
+
+.section-lead {
+  margin-top: 14px;
   color: var(--text-muted);
-  transition: color 0.2s ease;
-  position: relative;
+  max-width: 58ch;
 }
 
-.nav-links a:hover {
-  color: var(--accent);
-}
-
-.nav-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-}
-
-.nav-toggle span {
-  width: 24px;
-  height: 2px;
-  background: var(--text);
-  transition: all 0.3s ease;
-  border-radius: 2px;
+section {
+  padding-block: clamp(72px, 9vw, 116px);
 }
 
 /* ===== Buttons ===== */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 28px;
-  font-size: 15px;
-  font-weight: 600;
-  border-radius: var(--radius-xl);
-  transition: all 0.3s ease;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: 600 0.95rem/1 var(--font-body);
+  letter-spacing: 0.01em;
   cursor: pointer;
-  border: none;
-  font-family: inherit;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 
-.btn-sm {
-  padding: 8px 20px;
-  font-size: 14px;
+.btn:hover {
+  transform: translateY(-2px);
 }
 
-.btn-lg {
-  padding: 16px 36px;
-  font-size: 17px;
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--primary);
+  background: var(--amber);
+  color: #241303;
 }
 
 .btn-primary:hover {
-  background: #ffc53d;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(255, 180, 0, 0.3);
+  background: var(--amber-soft);
 }
 
 .btn-ghost {
-  background: transparent;
+  border-color: rgba(173, 177, 243, 0.4);
   color: var(--text);
-  border: 2px solid var(--border);
 }
 
 .btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--amber-ink);
+  color: var(--amber-ink);
 }
 
-.btn-outline {
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 0.875rem;
+}
+
+.text-link {
+  color: var(--lavender);
+  text-decoration: underline;
+  text-decoration-color: rgba(173, 177, 243, 0.4);
+  text-underline-offset: 4px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.text-link:hover {
+  color: var(--amber-ink);
+  text-decoration-color: var(--amber-ink);
+}
+
+/* ===== Nav ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   background: transparent;
-  color: var(--text);
-  border: 2px solid var(--secondary);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.btn-outline:hover {
-  background: var(--secondary);
-  color: var(--primary);
+.nav.scrolled {
+  background: var(--glass);
+  border-bottom-color: var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--nav-height);
+}
+
+.nav-logo img {
+  height: 38px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-links a:not(.btn) {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: color 0.18s ease;
+}
+
+.nav-links a:not(.btn):hover {
+  color: var(--amber-ink);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* ===== Hero ===== */
 .hero {
-  padding: 140px 0 80px;
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
   position: relative;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* The hero closes the opening view: on tall screens it stretches to the
+     viewport minus the nav so the city sits right at the bottom edge of the
+     opening view instead of leaving a band of empty sky below it. Short
+     screens keep their content height — min-height never shrinks below it,
+     so nothing clips. */
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+  padding-block: clamp(48px, 7vh, 88px) clamp(64px, 8vw, 104px);
 }
 
-.hero::before {
-  content: '';
+/* Berlin skyline: a faint city silhouette at the foot of the hero with the
+   aurora drifting over it. Darker than the night sky so it reads as distance;
+   a few windows twinkle. Sits at z-index -1 like the ambient stack, behind
+   the hero copy but in front of the sky layers. */
+.hero-skyline {
   position: absolute;
-  top: -50%;
-  right: -30%;
-  width: 800px;
-  height: 800px;
-  background: radial-gradient(circle, rgba(151, 76, 255, 0.15) 0%, transparent 70%);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(130px, 24vh, 230px);
+  z-index: -1;
   pointer-events: none;
 }
 
-.hero::after {
-  content: '';
+/* A soft violet haze rising from behind the city. */
+.hero-skyline::before {
+  content: "";
   position: absolute;
-  bottom: -30%;
-  left: -20%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(255, 180, 0, 0.1) 0%, transparent 70%);
-  pointer-events: none;
+  inset: 0;
+  background: radial-gradient(
+    75% 95% at 50% 100%,
+    rgba(67, 39, 135, 0.32),
+    rgba(151, 76, 255, 0.07) 52%,
+    transparent 78%
+  );
+}
+
+.hero-skyline svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-skyline .sky-city {
+  fill: #0c0620;
+}
+
+.hero-skyline .sky-win {
+  fill: var(--amber);
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-skyline .sky-win--tw {
+    animation: winTwinkle 5s ease-in-out infinite;
+    animation-delay: var(--tw-delay, 0s);
+  }
+}
+
+@keyframes winTwinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* The big opening logo. script.js flies it into the nav on scroll
+   (transform-origin 0 0 so the scaled logo lands exactly on the nav logo).
+   No container and no background: the drop-shadow halo follows the logo's
+   own shape so it never reads as a box. */
+.hero-logo-wrap {
+  margin-bottom: clamp(30px, 4.5vw, 56px);
+}
+
+.hero-logo {
+  display: block;
+  position: relative;
+  z-index: 60;
+  width: min(clamp(340px, 52vw, 700px), 100%);
+  height: auto;
+  filter: drop-shadow(0 10px 34px rgba(151, 76, 255, 0.35));
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-logo {
+    animation: logoIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+
+@keyframes logoIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo,
+  [data-theme="light"] img.hero-logo {
+    display: none;
+  }
+}
+
+/* A slow, gentle bob so the logo keeps breathing while you sit at the top.
+   It lives on the wrapper so it never fights the scroll-flight transform. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-logo-wrap {
+    animation: logoFloat 5.5s ease-in-out infinite;
+  }
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* While scrolled the logo is flying or hidden, so the idle bob pauses. */
+.hero-logo-wrap.no-float {
+  animation: none;
 }
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  position: relative;
-  z-index: 1;
+  gap: clamp(36px, 5vw, 64px);
 }
 
-.hero-badge {
-  display: inline-block;
-  padding: 6px 16px;
-  background: var(--bg-glass);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--accent);
-  margin-bottom: 24px;
-  backdrop-filter: blur(10px);
-}
-
-.hero-title {
-  font-size: clamp(48px, 7vw, 80px);
-  font-weight: 900;
-  line-height: 1.05;
-  margin-bottom: 24px;
-  letter-spacing: -2px;
-}
-
-.highlight {
-  background: linear-gradient(135deg, var(--accent), #ff8c00);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.hero-subtitle {
-  font-size: 18px;
+.hero-sub {
+  margin-top: 22px;
+  font-size: 1.125rem;
   color: var(--text-muted);
-  margin-bottom: 40px;
-  max-width: 500px;
-  line-height: 1.7;
+  max-width: 50ch;
 }
 
 .hero-actions {
   display: flex;
-  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 48px;
+  gap: 12px;
+  margin-top: 30px;
 }
 
-.hero-stats {
+.hero-hint {
   display: flex;
-  gap: 40px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  font-size: 0.875rem;
+  color: rgba(183, 178, 216, 0.75);
 }
 
-.stat {
-  text-align: left;
+.hero-hint::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex: none;
 }
 
-.stat strong {
-  display: block;
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--accent);
+@media (prefers-reduced-motion: no-preference) {
+  .hero-hint::before {
+    animation: hintPulse 2.6s ease-in-out infinite;
+  }
 }
 
-.stat span {
-  font-size: 14px;
+@keyframes hintPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 180, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(255, 180, 0, 0);
+  }
+}
+
+/* One orchestrated load moment, then quiet */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  .hero-copy > *:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+
+  .hero-copy > *:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+
+  .hero-copy > *:nth-child(4) {
+    animation-delay: 0.27s;
+  }
+
+  .hero-visual {
+    animation: bloom 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* ===== The playable handpan ===== */
+.hero-visual svg {
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+  height: auto;
+  filter: drop-shadow(0 28px 64px rgba(10, 4, 26, 0.6));
+}
+
+.field {
+  cursor: pointer;
+}
+
+.field-body,
+.ding-idle,
+.ding-body {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.field-body {
+  transition: transform 0.18s ease;
+}
+
+.field:hover .field-body,
+.field:focus-visible .field-body {
+  transform: scale(1.06);
+}
+
+.field:focus-visible {
+  outline: none;
+}
+
+/* Mouse clicks land on :focus without :focus-visible; without this the UA
+   focus ring would draw a grey box around the struck field. Keyboard focus
+   keeps its indicator: the amber stroke on .field-face above. */
+.field:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.field:focus-visible .field-face {
+  stroke: var(--amber);
+  stroke-width: 2.5;
+}
+
+.field text {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  fill: #d5d1f2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.field .ding-label {
+  fill: #3a2405;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.field.struck .field-body {
+  animation: strike 0.3s ease-out;
+}
+
+@keyframes strike {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.93);
+  }
+  70% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* The ding keeps a heartbeat — the tagline, made visible */
+@media (prefers-reduced-motion: no-preference) {
+  .ding-idle {
+    animation: heartbeat 0.92s ease-in-out infinite;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.05);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.03);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+.ripple {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ===== About ===== */
+.about-inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.about-copy p + p {
+  margin-top: 18px;
+}
+
+.about-copy {
   color: var(--text-muted);
 }
 
-/* Hero Visual - Handpan Graphic */
-.hero-visual {
+.about-copy p {
+  max-width: 60ch;
+}
+
+/* ===== Courses ===== */
+.course-list {
+  margin-top: 44px;
+}
+
+.course {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(20px, 4vw, 56px);
+  align-items: start;
+  padding-block: 30px;
+}
+
+.course + .course {
+  border-top: 1px solid var(--border);
+}
+
+.course::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 26px;
+  bottom: 26px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--amber);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.25s ease;
+}
+
+.course:hover::before {
+  transform: scaleY(1);
+}
+
+.course-main h3 a {
+  color: var(--text);
+  transition: color 0.18s ease;
+}
+
+.course-main h3 a:hover {
+  color: var(--amber);
+}
+
+.course-main p {
+  margin-top: 10px;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.course-meta {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+  padding-top: 4px;
+}
+
+.course-price {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 65, "WONK" 1;
+  font-weight: 600;
+  font-size: 1.45rem;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.course-duration {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ===== Teacher ===== */
+.teacher-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(36px, 5vw, 72px);
   align-items: center;
 }
 
-.handpan-graphic svg {
-  width: 380px;
-  height: 380px;
-  filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.3));
-}
-
-.tone-field {
-  transition: transform 0.3s ease;
-}
-
-.tone-field:hover {
-  transform: scale(1.1);
-}
-
-/* ===== Section Header ===== */
-.section-header {
-  text-align: center;
-  margin-bottom: 64px;
-}
-
-.section-tag {
-  display: inline-block;
-  padding: 4px 14px;
-  background: var(--bg-glass);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-
-.section-header h2 {
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 800;
-  margin-bottom: 16px;
-  letter-spacing: -1px;
-}
-
-.section-header p {
-  font-size: 18px;
+.teacher-copy p {
+  margin-top: 16px;
   color: var(--text-muted);
-  max-width: 600px;
-  margin: 0 auto;
 }
 
-/* ===== Features Grid ===== */
-.features {
-  padding: var(--section-gap) 0;
+.teacher-title {
+  font-size: clamp(2.6rem, 5.2vw, 3.9rem);
+  margin-bottom: 10px;
+}
+
+.teacher-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.teacher-photo {
   position: relative;
 }
 
-.features-grid {
+.teacher-photo::before {
+  content: "";
+  position: absolute;
+  inset: 2% -6%;
+  background: radial-gradient(closest-side, rgba(255, 180, 0, 0.22), rgba(151, 76, 255, 0.18) 55%, transparent 78%);
+  z-index: -1;
+}
+
+.teacher-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ===== Community ===== */
+.community-inner {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+
+.community-book p {
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+
+.community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.community-place {
+  border-left: 1px solid var(--border);
+  padding-left: clamp(24px, 3vw, 40px);
+}
+
+.community-place p {
+  margin-top: 14px;
+  color: var(--text-muted);
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-inline: 2px;
+  border: 1px solid rgba(173, 177, 243, 0.4);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lavender);
+  white-space: nowrap;
+}
+
+/* ===== App ===== */
+.app-panel {
+  padding: clamp(32px, 5vw, 64px);
+  border: 1px solid rgba(173, 177, 243, 0.18);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(67, 39, 135, 0.42), rgba(30, 18, 64, 0.65));
+}
+
+.app-title {
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+}
+
+.app-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: clamp(22px, 3vw, 32px) clamp(24px, 3.5vw, 44px);
+  margin-top: clamp(36px, 5vw, 56px);
 }
 
-.feature-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  backdrop-filter: blur(12px);
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.feature-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--purple));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.feature-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(173, 177, 243, 0.4);
-  box-shadow: 0 20px 60px var(--shadow);
-}
-
-.feature-card:hover::before {
-  opacity: 1;
-}
-
-.feature-highlight {
-  grid-column: span 2;
-}
-
-/* Feature Icon */
-.feature-icon {
-  width: 56px;
-  height: 56px;
-  background: var(--bg-glass);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-.feature-icon svg {
-  width: 36px;
-  height: 36px;
-}
-
-.icon-blue svg { fill: none; }
-.icon-green svg { fill: none; }
-.icon-purple svg { fill: none; }
-.icon-orange svg { fill: none; }
-
-.feature-card h3 {
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.feature-desc {
-  font-size: 15px;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-  line-height: 1.6;
-}
-
-.feature-list {
-  list-style: none;
-  margin-bottom: 20px;
-}
-
-.feature-list li {
-  position: relative;
-  padding-left: 20px;
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-
-.feature-list li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.feature-link {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  transition: gap 0.2s ease;
-}
-
-.feature-link:hover {
-  gap: 4px;
-}
-
-/* ===== Notation Section ===== */
-.notation {
-  padding: var(--section-gap) 0;
+.app-feature {
   border-top: 1px solid var(--border);
+  padding-top: 18px;
 }
 
-.notation-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+.app-feature h3 {
+  font-size: 1.15rem;
 }
 
-.notation-content h2 {
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 800;
-  margin-bottom: 20px;
-  letter-spacing: -1px;
-}
-
-.notation-content p {
-  font-size: 17px;
+.app-feature p {
+  margin-top: 8px;
   color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 40px;
+  font-size: 0.95rem;
 }
 
-.notation-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.notation-item {
+.app-cta {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
-  background: var(--bg-glass);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  backdrop-filter: blur(8px);
-}
-
-.notation-key {
-  min-width: 140px;
-  font-family: 'Courier New', monospace;
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--accent);
-  background: var(--bg-glass);
-  padding: 4px 12px;
-  border-radius: var(--radius-sm);
-}
-
-.notation-value {
-  font-size: 15px;
-  color: var(--text-muted);
-}
-
-.notation-visual {
-  display: flex;
-  justify-content: center;
-}
-
-.alphabet-wheel svg {
-  width: 320px;
-  height: 320px;
-  animation: spin-slow 60s linear infinite;
-}
-
-/* ===== About Section ===== */
-.about {
-  padding: var(--section-gap) 0;
-  border-top: 1px solid var(--border);
-  text-align: center;
-}
-
-.about-header h2 {
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 800;
-  margin-bottom: 16px;
-  letter-spacing: -1px;
-}
-
-.about-header p {
-  font-size: 17px;
-  color: var(--text-muted);
-  max-width: 700px;
-  margin: 0 auto 48px;
-  line-height: 1.7;
-}
-
-.tech-badges {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 40px;
+  gap: 18px;
+  margin-top: clamp(36px, 5vw, 52px);
 }
 
-.badge {
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border);
-  background: var(--bg-glass);
-  backdrop-filter: blur(8px);
-}
-
-.badge:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.about-links {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-/* ===== CTA Section ===== */
-.cta {
-  padding: var(--section-gap) 0;
-  border-top: 1px solid var(--border);
-  background: linear-gradient(180deg, transparent 0%, rgba(255, 180, 0, 0.03) 100%);
-}
-
-.cta-inner {
-  text-align: center;
-}
-
-.cta-inner h2 {
-  font-size: clamp(36px, 5vw, 56px);
-  font-weight: 900;
-  margin-bottom: 16px;
-  letter-spacing: -2px;
-}
-
-.cta-inner p {
-  font-size: 18px;
+.app-note {
   color: var(--text-muted);
-  margin-bottom: 40px;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
+  font-size: 0.95rem;
 }
 
-.cta-actions {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
+.btn-lg {
+  padding: 15px 28px;
+  font-size: 1.05rem;
 }
 
 /* ===== Footer ===== */
 .footer {
-  padding: 32px 0;
   border-top: 1px solid var(--border);
+  padding-top: clamp(48px, 6vw, 72px);
 }
 
 .footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: clamp(28px, 4vw, 48px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.footer-brand img {
+  height: 35px;
+  width: auto;
+}
+
+.footer-brand p {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col h3 {
+  font-family: var(--font-body);
+  font-variation-settings: normal;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--lavender);
+  margin-bottom: 4px;
+}
+
+.footer-col a {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: color 0.18s ease;
+}
+
+.footer-col a:hover {
+  color: var(--amber-ink);
+}
+
+.footer-bottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 22px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: rgba(183, 178, 216, 0.65);
 }
 
-.footer-left p {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-top: 8px;
+/* ===== Scroll reveals ===== */
+/* Elements marked data-reveal glide in when they scroll into view; data-reveal-stagger
+   groups cascade their children one after another. script.js adds .revealed via an
+   IntersectionObserver. The hidden state only applies with JS active (.js on <html>)
+   and motion welcome, so the page stays fully readable without JavaScript or with
+   reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  .js [data-reveal="left"] {
+    transform: translateX(-34px);
+  }
+
+  .js [data-reveal="right"] {
+    transform: translateX(34px);
+  }
+
+  .js [data-reveal="zoom"] {
+    transform: scale(0.94);
+  }
+
+  .js [data-reveal="fade"] {
+    transform: none;
+  }
+
+  .js [data-reveal].revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal-stagger] > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  .js [data-reveal-stagger].revealed > * {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.footer-right {
-  display: flex;
-  gap: 24px;
-}
-
-.footer-right a {
-  font-size: 14px;
-  color: var(--text-muted);
-  transition: color 0.2s ease;
-}
-
-.footer-right a:hover {
-  color: var(--accent);
-}
-
-/* ===== Animations ===== */
-@keyframes pulse-1 {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.05); opacity: 0.8; }
-}
-
-@keyframes pulse-2 {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.08); opacity: 0.7; }
-}
-
-@keyframes pulse-3 {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.03); opacity: 0.85; }
-}
-
-@keyframes pulse-4 {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.06); opacity: 0.75; }
-}
-
-@keyframes dot-float {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-8px) scale(1.2); }
-}
-
-.anim-pulse-1 { animation: pulse-1 3s ease-in-out infinite; }
-.anim-pulse-2 { animation: pulse-2 3.5s ease-in-out infinite 0.3s; }
-.anim-pulse-3 { animation: pulse-3 4s ease-in-out infinite 0.6s; }
-.anim-pulse-4 { animation: pulse-4 2.8s ease-in-out infinite 0.9s; }
-
-.anim-dot { animation: dot-float 2s ease-in-out infinite; }
-
-.bar { animation: bar-bounce 1.5s ease-in-out infinite; }
-.bar-1 { animation-delay: 0s; }
-.bar-2 { animation-delay: 0.15s; }
-.bar-3 { animation-delay: 0.3s; }
-.bar-4 { animation-delay: 0.45s; }
-
-@keyframes bar-bounce {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.7); }
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Fade-in Animation */
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.animate-on-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Reading-progress line pinned to the very top of the viewport. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 55;
+  background: var(--amber);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+  will-change: transform;
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 1024px) {
-  .features-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 960px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
   }
-  
-  .feature-highlight {
-    grid-column: span 2;
+
+  .hero-visual {
+    order: 2;
+  }
+
+  .hero-visual svg {
+    max-width: 400px;
+  }
+
+  .about-inner,
+  .teacher-inner,
+  .community-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-photo {
+    max-width: 520px;
+  }
+
+  .community-place {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+  }
+
+  .app-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (max-width: 768px) {
-  :root {
-    --section-gap: 80px;
-  }
-
-  .nav-links {
-    position: fixed;
-    top: 72px;
-    left: 0;
-    right: 0;
-    background: rgba(67, 39, 135, 0.98);
-    backdrop-filter: blur(20px);
-    flex-direction: column;
-    padding: 32px;
-    gap: 24px;
-    transform: translateY(-120%);
-    transition: transform 0.3s ease;
-    border-bottom: 1px solid var(--border);
-  }
-
-  [data-theme="dark"] .nav-links {
-    background: rgba(17, 17, 17, 0.98);
-  }
-
-  .nav-links.open {
-    transform: translateY(0);
-  }
-
+@media (max-width: 860px) {
   .nav-toggle {
     display: flex;
   }
 
-  .nav-toggle.active span:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-  }
-
-  .nav-toggle.active span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .nav-toggle.active span:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
-  }
-
-  .hero-inner {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero-subtitle {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-actions {
-    justify-content: center;
-  }
-
-  .hero-stats {
-    justify-content: center;
-  }
-
-  .handpan-graphic svg {
-    width: 280px;
-    height: 280px;
-  }
-
-  .features-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .feature-highlight {
-    grid-column: span 1;
-  }
-
-  .notation-inner {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .notation-visual {
-    order: -1;
-  }
-
-  .alphabet-wheel svg {
-    width: 250px;
-    height: 250px;
-  }
-
-  .footer-inner {
+  .nav-links {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
     flex-direction: column;
-    gap: 20px;
-    text-align: center;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 16px clamp(20px, 4vw, 40px) 24px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s;
   }
 
-  .footer-right {
-    justify-content: center;
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a:not(.btn) {
+    display: block;
+    padding-block: 10px;
+    font-size: 1.05rem;
+  }
+
+  .nav-links .btn {
+    margin-top: 10px;
   }
 }
 
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: 36px;
-    letter-spacing: -1px;
+@media (max-width: 640px) {
+  .course {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
-  .hero-stats {
-    flex-direction: column;
-    gap: 20px;
+  .course-meta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+    text-align: left;
+    padding-top: 0;
   }
 
-  .btn-lg {
-    padding: 14px 28px;
-    font-size: 15px;
+  .course::before {
+    left: -14px;
+  }
+
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
   }
 }
